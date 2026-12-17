@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atividade 36 - Pokédex com Fetch API</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">Atividade 36 • Fetch API</div>
+      <h1>Consulta PokéAPI</h1>
+      <p>Digite o nome ou o número de um Pokémon para consultar suas informações.</p>
+    </header>
+
+    <section class="search-section" aria-label="Busca de Pokémon">
+      <form id="pokemon-form" class="search-form" novalidate>
+        <label for="pokemon-input" class="sr-only">Nome ou número do Pokémon</label>
+        <input
+          type="text"
+          id="pokemon-input"
+          placeholder="Ex: pikachu, charizard, 25..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn">Buscar</button>
+      </form>
+
+      <div class="suggestions" aria-label="Sugestões rápidas">
+        <span>Sugestões:</span>
+        <button type="button" class="chip" data-pokemon="pikachu">Pikachu</button>
+        <button type="button" class="chip" data-pokemon="charizard">Charizard</button>
+        <button type="button" class="chip" data-pokemon="bulbasaur">Bulbasaur</button>
+        <button type="button" class="chip" data-pokemon="squirtle">Squirtle</button>
+        <button type="button" class="chip" data-pokemon="gengar">Gengar</button>
+        <button type="button" class="chip" data-pokemon="eevee">Eevee</button>
+      </div>
+    </section>
+
+    <div id="status-message" class="status-message hidden" role="status" aria-live="polite"></div>
+
+    <section id="pokemon-card" class="pokemon-card hidden" aria-live="polite">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span id="pokemon-id" class="pokemon-id">#000</span>
+          <h2 id="pokemon-name" class="pokemon-name">Nome</h2>
+        </div>
+        <div id="pokemon-types" class="types-list"></div>
+      </div>
+
+      <div class="card-body">
+        <div class="sprite-wrapper">
+          <img id="pokemon-sprite" src="" alt="" />
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Altura</span>
+            <strong id="pokemon-height">-</strong>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Peso</span>
+            <strong id="pokemon-weight">-</strong>
+          </div>
+          <div class="info-item info-abilities">
+            <span class="info-label">Habilidades</span>
+            <strong id="pokemon-abilities">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <h3>Estatísticas Base</h3>
+        <div id="pokemon-stats" class="stats-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
